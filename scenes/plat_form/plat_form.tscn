@@ -1,16 +1,6 @@
-[gd_scene load_steps=9 format=3 uid="uid://c13wgcsoa4va8"]
+[gd_scene load_steps=5 format=3 uid="uid://c13wgcsoa4va8"]
 
 [ext_resource type="Script" uid="uid://5dh54mrgfci2" path="res://scenes/plat_form/plat_form.gd" id="1_64rki"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x1ire"]
-albedo_color = Color(0.40925404, 0.4483006, 0.975437, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_x1ire"]
-material = SubResource("StandardMaterial3D_x1ire")
-size = Vector3(3, 0.5, 3)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_4a3w7"]
-size = Vector3(3, 0.5, 3)
 
 [sub_resource type="Animation" id="Animation_motkk"]
 length = 0.001
@@ -63,19 +53,14 @@ _data = {
 &"plat_form_queue_free": SubResource("Animation_64rki")
 }
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_64rki"]
-size = Vector3(2.9, 0.2, 2.9)
-
 [node name="PlatForm" type="Node3D"]
 script = ExtResource("1_64rki")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("BoxMesh_x1ire")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="."]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
-shape = SubResource("BoxShape3D_4a3w7")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -85,7 +70,5 @@ libraries = {
 [node name="PlayerDetect" type="Area3D" parent="."]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetect"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16198117, 0)
-shape = SubResource("BoxShape3D_64rki")
 
 [connection signal="body_entered" from="PlayerDetect" to="." method="_on_player_detect_body_entered"]

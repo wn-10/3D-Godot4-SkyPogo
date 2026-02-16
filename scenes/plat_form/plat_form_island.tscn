@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://li2hqx7qg1db"]
+
+[ext_resource type="PackedScene" uid="uid://c13wgcsoa4va8" path="res://scenes/plat_form/plat_form.tscn" id="1_2j7mh"]
+[ext_resource type="ArrayMesh" uid="uid://cngjapyjvp1ii" path="res://resources/island_wave_platform_mesh.tres" id="2_71mp6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rusky"]
+size = Vector3(3, 2.0375977, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_soutw"]
+size = Vector3(3, 0.2, 3)
+
+[node name="PlatFormIsland" instance=ExtResource("1_2j7mh")]
+
+[node name="MeshInstance3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+mesh = ExtResource("2_71mp6")
+
+[node name="CollisionShape3D" parent="StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0453267, 0)
+shape = SubResource("BoxShape3D_rusky")
+
+[node name="CollisionShape3D" parent="PlayerDetect" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08039194, 0)
+shape = SubResource("BoxShape3D_soutw")
