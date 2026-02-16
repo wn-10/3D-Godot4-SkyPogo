@@ -10,6 +10,7 @@ size = Vector3(3, 2.0375977, 3)
 size = Vector3(3, 0.2, 3)
 
 [node name="PlatFormIsland" instance=ExtResource("1_2j7mh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.033491373, 0)
 
 [node name="MeshInstance3D" parent="." index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)

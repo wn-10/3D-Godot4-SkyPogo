@@ -8,6 +8,7 @@ const ROTATION_SPEED: float = 5.0
 const MOVE_SPEED: float = 5.0
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var land: AudioStreamPlayer3D = $Land
 
 
 # Called when the node enters the scene tree for the first time.
@@ -34,12 +35,12 @@ func handle_gravity(delta: float) -> void:
 		# 只要悬空，就持续附加重力影响
 		velocity.y -= GRAVITY * delta
 	else:
-		# 落地后，赋予向上的初速度
-		velocity.y = JUMP_FORCE
+		land.play()
 
 
 func handle_animation() -> void:
 	animation_player.play("jump" if velocity.y > 0 else "fall")
+	
 
 
 func handle_move(delta: float) -> void:

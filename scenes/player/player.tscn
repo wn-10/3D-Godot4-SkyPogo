@@ -1,7 +1,13 @@
-[gd_scene load_steps=43 format=4 uid="uid://dqnnk454pwolf"]
+[gd_scene load_steps=50 format=4 uid="uid://dqnnk454pwolf"]
 
 [ext_resource type="Script" uid="uid://cr0gi4rr4t7td" path="res://scenes/player/player.gd" id="1_8afob"]
 [ext_resource type="Texture2D" uid="uid://1lkgxos8s2xa" path="res://assets/models/kenney/Textures/colormap.png" id="2_dovo2"]
+[ext_resource type="AudioStream" uid="uid://bfggq3rmy0jov" path="res://assets/sounds/Land1.wav" id="3_gmlin"]
+[ext_resource type="AudioStream" uid="uid://cyrrsjtioh4nl" path="res://assets/sounds/Land2.wav" id="4_p47bc"]
+[ext_resource type="AudioStream" uid="uid://cf65e1r7m6d7r" path="res://assets/sounds/Land3.wav" id="5_75vfm"]
+[ext_resource type="AudioStream" uid="uid://bl2abdm5s0sa5" path="res://assets/sounds/Land4.wav" id="6_0owmy"]
+[ext_resource type="AudioStream" uid="uid://duqt0cansrtmo" path="res://assets/sounds/Land5.wav" id="7_qek5x"]
+[ext_resource type="AudioStream" uid="uid://b1hj81tge64ba" path="res://assets/sounds/LongFall.wav" id="8_qek5x"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x7p2l"]
 albedo_color = Color(0.8118935, 0.20304868, 0, 1)
@@ -2715,6 +2721,15 @@ _data = {
 &"wheelchair-sit": SubResource("Animation_ck6vx")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dovo2"]
+playback_mode = 1
+streams_count = 5
+stream_0/stream = ExtResource("3_gmlin")
+stream_1/stream = ExtResource("4_p47bc")
+stream_2/stream = ExtResource("5_75vfm")
+stream_3/stream = ExtResource("6_0owmy")
+stream_4/stream = ExtResource("7_qek5x")
+
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_8afob")
 
@@ -2792,3 +2807,10 @@ skin = SubResource("Skin_wjyyd")
 libraries = {
 &"": SubResource("AnimationLibrary_dovo2")
 }
+
+[node name="Land" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("AudioStreamRandomizer_dovo2")
+pitch_scale = 2.97
+
+[node name="LongFall" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("8_qek5x")
