@@ -1,0 +1,91 @@
+[gd_scene load_steps=9 format=3 uid="uid://c13wgcsoa4va8"]
+
+[ext_resource type="Script" uid="uid://5dh54mrgfci2" path="res://scenes/plat_form/plat_form.gd" id="1_64rki"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x1ire"]
+albedo_color = Color(0.40925404, 0.4483006, 0.975437, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x1ire"]
+material = SubResource("StandardMaterial3D_x1ire")
+size = Vector3(3, 0.5, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4a3w7"]
+size = Vector3(3, 0.5, 3)
+
+[sub_resource type="Animation" id="Animation_motkk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_64rki"]
+resource_name = "plat_form_queue_free"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.6, 0.75, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.2, 1.2, 1.2), Vector3(0.8, 0.8, 0.8), Vector3(1.2, 1.2, 1.2), Vector3(0.8, 0.8, 0.8), Vector3(0, 0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yotl5"]
+_data = {
+&"RESET": SubResource("Animation_motkk"),
+&"plat_form_queue_free": SubResource("Animation_64rki")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_64rki"]
+size = Vector3(2.9, 0.2, 2.9)
+
+[node name="PlatForm" type="Node3D"]
+script = ExtResource("1_64rki")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_x1ire")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_4a3w7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_yotl5")
+}
+
+[node name="PlayerDetect" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetect"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16198117, 0)
+shape = SubResource("BoxShape3D_64rki")
+
+[connection signal="body_entered" from="PlayerDetect" to="." method="_on_player_detect_body_entered"]

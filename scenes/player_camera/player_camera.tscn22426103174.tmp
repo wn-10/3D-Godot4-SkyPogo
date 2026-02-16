@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ccmlfeyx1gxlg"]
+
+[ext_resource type="Script" uid="uid://1refa715cafi" path="res://scenes/player_camera/player_camera.gd" id="1_rxdyy"]
+
+[node name="PlayerCamera" type="Camera3D"]
+script = ExtResource("1_rxdyy")
