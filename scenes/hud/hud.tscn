@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://dlwvh3l6eamxn"]
+
+[ext_resource type="LabelSettings" uid="uid://we6jee777exo" path="res://resources/label_setting.tres" id="1_48c2t"]
+[ext_resource type="Script" uid="uid://txh042p0kvqa" path="res://scenes/hud/hud.gd" id="1_cgeww"]
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cgeww")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 71.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+
+[node name="Label" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "分数：000"
+label_settings = ExtResource("1_48c2t")
+
+[node name="Label2" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
+text = "最高：000"
+label_settings = ExtResource("1_48c2t")

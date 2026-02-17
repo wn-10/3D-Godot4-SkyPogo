@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://cosd32o44lsss"]
+[gd_scene load_steps=12 format=3 uid="uid://cosd32o44lsss"]
 
 [ext_resource type="Script" uid="uid://chh1c0kgbv05u" path="res://scenes/game/game.gd" id="1_kelw5"]
 [ext_resource type="Texture2D" uid="uid://duicsnqr6ebsl" path="res://assets/images/4 - free_-_skybox_cliffside_0.hdr" id="1_sul5r"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cxouyjm7mm48d" path="res://scenes/spawner/spawner.tscn" id="4_kelw5"]
 [ext_resource type="PackedScene" uid="uid://ccmlfeyx1gxlg" path="res://scenes/player_camera/player_camera.tscn" id="5_lfrn8"]
 [ext_resource type="AudioStream" uid="uid://du1b02sah31tt" path="res://assets/sounds/Arroz Con Pollo.mp3" id="6_5i0tg"]
+[ext_resource type="PackedScene" uid="uid://dlwvh3l6eamxn" path="res://scenes/hud/hud.tscn" id="7_bdhmt"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ifgtf"]
 panorama = ExtResource("1_sul5r")
@@ -49,5 +50,7 @@ shape = SubResource("WorldBoundaryShape3D_lfrn8")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_5i0tg")
 autoplay = true
+
+[node name="Hud" parent="." instance=ExtResource("7_bdhmt")]
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
